@@ -1,0 +1,114 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Paper Architecture Pipeline · Majere</title>
+<meta name="description" content="End-to-end 10-skill pipeline for AI architecture research: from adversarial scoping and primary literature extraction to live benchmarks, vector figures, venue LaTeX, and anti-slop review.">
+<link rel="canonical" href="https://majere.austenaa.no/ai-paper.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI-Paper Architecture Pipeline · Majere">
+<meta property="og:description" content="End-to-end 10-skill pipeline for AI architecture research: from adversarial scoping and primary literature extraction to live benchmarks, vector figures, venue LaTeX, and anti-slop review.">
+<meta property="og:url" content="https://majere.austenaa.no/ai-paper.html">
+<meta property="og:site_name" content="Majere">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+  <nav aria-label="Main">
+    <a class="brand" href="index.html">Majere</a>
+    <a href="index.html">Overview</a>
+    <a href="approach.html">Approach</a>
+    <a href="evaluation.html">Data & evaluation</a>
+    <a href="roadmap.html">Roadmap</a>
+    <a href="compute.html">Compute ask</a>
+    <a href="open.html">Open source</a>
+    <a href="guides.html">Guides</a>
+    <a href="ai-paper.html" aria-current="page">AI-Paper</a>
+    <a href="team.html">Team & contact</a>
+    <a href="reviewers.html">For reviewers</a>
+  </nav>
+</header>
+
+<main id="main">
+  <h1>AI Architecture Research &amp; Paper Pipeline (<code>ai-paper</code>)</h1>
+  <p class="lead">A publication-grade, 7-phase orchestration system designed for Majere AI. It coordinates 10 verified research skills—from adversarial scoping and arXiv baseline extraction to reproducible benchmark runs, clean vector diagrams, and venue-compliant LaTeX compilation.</p>
+
+  <div class="box">
+    <h2 style="margin-top:0;border:0">Why an autonomous paper pipeline?</h2>
+    <p>Scientific rigor in AI architecture demands more than generating prose. Standard language models hallucinate benchmark numbers, invent non-existent citations, and produce vague architectural descriptions. The <b><code>ai-paper</code></b> skill enforces progressive disclosure, grounding every theoretical claim in executable verification metrics, verified BibTeX records, and reproducible code.</p>
+  </div>
+
+  <h2>The 7-Phase Protocol</h2>
+  <div class="tablewrap">
+    <table>
+      <tr>
+        <th>Phase</th>
+        <th>Activated Sub-Skills</th>
+        <th>Core Function &amp; Quality Gate</th>
+      </tr>
+      <tr>
+        <td><b>Phase 0: Adversarial Scoping</b></td>
+        <td><code>grill-me</code><br><code>research-paper-writing</code></td>
+        <td>Stress-tests hypotheses, venue constraints (NeurIPS, ICML, ICLR), and baselines. Locks <code>SCOPE.md</code> with concrete tensor dimensions, complexity $O(\cdot)$, and failure boundaries.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 1: Literature Harvest</b></td>
+        <td><code>arxiv</code><br><code>pdf</code><br><code>grounded-citations</code></td>
+        <td>Extracts verbatim baseline scores, parameter counts, and mathematical formulations directly from primary PDFs. Verifies DOIs and arXiv IDs—zero hallucinated references in BibTeX.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 2: Knowledge Base</b></td>
+        <td><code>llm-wiki</code></td>
+        <td>Maintains an interlinked Markdown wiki (Karpathy architecture): conflict-free mathematical notation in <code>glossary.md</code> and structured architecture comparison matrices.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 3: Reproducible Experiments</b></td>
+        <td><code>jupyter-notebook</code><br><code>research-paper-writing</code></td>
+        <td>Executes live benchmark iterations, latency and VRAM profiling, and ablation matrices. All numbers trace directly to saved raw CSV/JSON logs with mean &plusmn; std and statistical significance.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 4: Architecture Figures</b></td>
+        <td><code>concept-diagrams</code><br><code>architecture-diagram</code></td>
+        <td>Generates publication-ready vector figures (PDF/SVG) for print and companion dark-mode SVGs for interactive web presentation. Notation matches the glossary 1:1.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 5: Venue LaTeX Drafting</b></td>
+        <td><code>research-paper-writing</code><br><code>grounded-citations</code><br><code>pdf</code></td>
+        <td>Disciplined drafting following the 5-sentence abstract formula, old-to-new information flow, and algorithmic specifications. Compiles cleanly with 0 undefined references and checks PDF page budgets.</td>
+      </tr>
+      <tr>
+        <td><b>Phase 6: Peer Review &amp; Humanizer</b></td>
+        <td><code>grill-me</code><br><code>humanizer</code></td>
+        <td>Simulates a ruthless Reviewer 2 audit. A subsequent targeted humanizer pass eliminates AI-slop clichés without altering LaTeX formulas, citations, or numerical precision.</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Sub-Skill Architecture &amp; Context Management</h2>
+  <p>Loading all 10 specialized skills at session inception would consume over 4,300 lines of prompt context, degrading the model's reasoning capabilities. <code>ai-paper</code> solves this through <b>progressive disclosure</b>: sub-skills are called into memory only during the active phase that requires their scripts and templates.</p>
+
+  <div class="box">
+    <h3 style="margin-top:0;">Invoking the pipeline in Majere</h3>
+    <p>The skill can be triggered directly from the terminal or conversation:</p>
+    <pre><code>majere -s ai-paper "Efficient Tool-Calling Routing for 7B Norwegian LLMs"</code></pre>
+  </div>
+
+  <h2>Verification &amp; Integrity Gates</h2>
+  <ul>
+    <li><b>Zero citation drift:</b> Every <code>\cite{key}</code> is checked against Semantic Scholar or CrossRef APIs.</li>
+    <li><b>Data traceability:</b> Every metric in tables or narrative stems from versioned code in <code>experiments/</code>.</li>
+    <li><b>Vector-only graphics:</b> Figures are compiled as clean vector assets legible at single-column width.</li>
+    <li><b>Audit trail:</b> Complete ablation logs and negative results are retained and published alongside the preprint.</li>
+  </ul>
+
+  <div class="cards" style="margin-top: 32px;">
+    <a href="approach.html"><b>Approach &rarr;</b><br>How Majere evaluates and fine-tunes local Norwegian models.</a>
+    <a href="evaluation.html"><b>Data &amp; Benchmarks &rarr;</b><br>NO-FC benchmark and evaluation metrics.</a>
+    <a href="https://tussienorway.github.io/majere-ai-paper/"><b>Interactive Showcase &rarr;</b><br>Dark-mode companion walkthrough on Tussie Norway.</a>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Thomas Austenaa &middot; Independent open project, Norway &middot; Text CC BY 4.0, code Apache-2.0 &middot; Contact <a href="mailto:mail@thomasaustenaa.no">mail@thomasaustenaa.no</a> &middot; <a href="https://github.com/tussienorway/majere-site">GitHub Repository</a>
+</footer>
+</body>
+</html>
