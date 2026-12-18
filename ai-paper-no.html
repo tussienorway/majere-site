@@ -1,0 +1,128 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>AI-Paper Forskningspipeline · Majere</title>
+<meta name="description" content="Helhetlig 10-skill pipeline for AI-arkitekturforskning: fra hypoteseforhør og primærlitteratur til reproduserbare benchmarks, vektorfigurer, LaTeX og språkvask.">
+<link rel="canonical" href="https://majere.austenaa.no/ai-paper-no.html">
+<link rel="alternate" hreflang="en" href="https://majere.austenaa.no/ai-paper.html">
+<link rel="alternate" hreflang="no" href="https://majere.austenaa.no/ai-paper-no.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI-Paper Forskningspipeline · Majere">
+<meta property="og:description" content="Helhetlig 10-skill pipeline for AI-arkitekturforskning: fra hypoteseforhør og primærlitteratur til reproduserbare benchmarks, vektorfigurer, LaTeX og språkvask.">
+<meta property="og:url" content="https://majere.austenaa.no/ai-paper-no.html">
+<meta property="og:site_name" content="Majere">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+<style>
+.lang-switch{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;margin-bottom:16px}
+.lang-switch a{color:var(--muted);text-decoration:none}.lang-switch a:hover{color:var(--acc)}
+.lang-switch .active{color:var(--fg);text-decoration:underline;pointer-events:none}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Hopp til innhold</a>
+<header>
+  <nav aria-label="Hovedmeny">
+    <a class="brand" href="index.html">Majere</a>
+    <a href="index.html">Oversikt</a>
+    <a href="approach.html">Metode</a>
+    <a href="evaluation.html">Data &amp; evaluering</a>
+    <a href="roadmap.html">Veikart</a>
+    <a href="compute.html">Regnekraft</a>
+    <a href="open.html">Åpen kildekode</a>
+    <a href="guides.html">Guider</a>
+    <a href="ai-paper-no.html" aria-current="page">AI-Paper</a>
+    <a href="team.html">Team &amp; kontakt</a>
+    <a href="reviewers.html">For fagfeller</a>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="lang-switch" aria-label="Velg språk">
+    <span>Språk:</span>
+    <span class="active">Norsk (Bokmål)</span>
+    <span>&middot;</span>
+    <a href="ai-paper.html" hreflang="en">English</a>
+  </div>
+
+  <h1>Forsknings- og artikkelpipeline for AI-arkitektur (<code>ai-paper</code>)</h1>
+  <p class="lead">Et publiseringsklart orkestreringssystem i 7 faser utviklet for Majere AI. Systemet samordner 10 verifiserte forskningsferdigheter &ndash; fra hypoteseforhør og arXiv-kildeuttrekk til reproduserbare benchmarks, rene vektorfigurer og publiseringsklar LaTeX-kompilering.</p>
+
+  <div class="box">
+    <h2 style="margin-top:0;border:0">Hvorfor en autonom forskningspipeline?</h2>
+    <p>Vitenskapelig etterrettelighet i AI-arkitektur krever mer enn generering av overfladisk prosa. Vanlige språkmodeller hallusinerer referansetall, dikter opp fiktive siteringer og produserer vage arkitekturbeskrivelser. Ferdigheten <b><code>ai-paper</code></b> håndhever trinnvis kontekststyring (progressive disclosure) og forankrer enhver teoretisk påstand i målbare verifikasjonskriterier, verifiserte BibTeX-kilder og reproduserbar kode.</p>
+  </div>
+
+  <h2>De 7 fasene i protokollen</h2>
+  <div class="tablewrap">
+    <table>
+      <tr>
+        <th>Fase</th>
+        <th>Aktiverte underferdigheter</th>
+        <th>Kjernefunksjon &amp; kvalitetssperre</th>
+      </tr>
+      <tr>
+        <td><b>Fase 0: Hypoteseforhør &amp; scoping</b></td>
+        <td><code>grill-me</code><br><code>research-paper-writing</code></td>
+        <td>Kritisk stresstesting av hypoteser, krav til konferanseformater (NeurIPS, ICML, ICLR) og baseline-modeller. Låser <code>SCOPE.md</code> med eksakte tensordimensjoner, kompleksitet $O(\cdot)$ og eksplisitte avgrensninger.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 1: Kildeuttrekk &amp; litteratur</b></td>
+        <td><code>arxiv</code><br><code>pdf</code><br><code>grounded-citations</code></td>
+        <td>Trekker ut eksakte baseline-tall, parameterantall og matematiske formler direkte fra primære PDF-dokumenter. Verifiserer DOI og arXiv-ID &ndash; null oppdiktede referanser i BibTeX.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 2: Kunnskapsbase &amp; wiki</b></td>
+        <td><code>llm-wiki</code></td>
+        <td>Vedlikeholder en sammenkoblet Markdown-wiki (Karpathy-arkitektur): konfliktfri matematisk notasjon i <code>glossary.md</code> og strukturerte sammenligningsmatriser over arkitekturer.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 3: Reproduserbare eksperimenter</b></td>
+        <td><code>jupyter-notebook</code><br><code>research-paper-writing</code></td>
+        <td>Kjører iterasjoner av benchmarks, latens- og VRAM-profilering samt ablasjonsmatriser. Alle tall spores direkte til rå CSV/JSON-logger med gjennomsnitt &plusmn; standardavvik og statistiske signifikantstester.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 4: Arkitekturfigurer</b></td>
+        <td><code>concept-diagrams</code><br><code>architecture-diagram</code></td>
+        <td>Genererer publiseringsklare vektorfigurer (PDF/SVG) for trykk og tilhørende mørke SVG-illustrasjoner for interaktiv webvisning. Notasjonen samsvarer 1:1 med ordforklaringen.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 5: LaTeX-drafting etter konferansekrav</b></td>
+        <td><code>research-paper-writing</code><br><code>grounded-citations</code><br><code>pdf</code></td>
+        <td>Disiplinert artikkelskriving etter 5-setningers sammendragsformel, logisk flyt fra kjent til nytt, og formelle algoritmebokser. Kompilerer feilfritt med 0 udefinerte referanser og overholder sidebegrensninger.</td>
+      </tr>
+      <tr>
+        <td><b>Fase 6: Fagfellevurdering &amp; språkvask</b></td>
+        <td><code>grill-me</code><br><code>humanizer</code></td>
+        <td>Simulerer en kompromissløs fagfellevurdering (Reviewer 2). En påfølgende målrettet språkvask fjerner oppblåste AI-klisjeer uten å forrykke formler, siteringer eller numerisk presisjon.</td>
+      </tr>
+    </table>
+  </div>
+
+  <h2>Arkitektur og kontekststyring</h2>
+  <p>Å laste inn alle 10 spesialistferdigheter ved sesjonsstart ville konsumert over 4&nbsp;300 linjer med prompt-kontekst, noe som svekker modellens kjernefornuft. <code>ai-paper</code> løser dette gjennom <b>trinnvis tilgang</b>: underferdigheter kalles inn i minnet kun i den fasen som faktisk trenger deres skript og maler.</p>
+
+  <div class="box">
+    <h3 style="margin-top:0;">Kjøring av pipelinen i Majere</h3>
+    <p>Ferdigheten kan startes direkte fra terminalen eller samtalen:</p>
+    <pre><code>majere -s ai-paper "Effektiv funksjonskalling og ruting for 7B norske språkmodeller"</code></pre>
+  </div>
+
+  <h2>Verifikasjons- og integritetskrav</h2>
+  <ul>
+    <li><b>Ingen siteringsfeil:</b> Hver eneste <code>\cite{key}</code> kryssjekkes mot Semantic Scholar- eller CrossRef-API-er.</li>
+    <li><b>Full datasporbarhet:</b> Enhver måling i tabeller eller brødtekst stammer fra versjonsstyrt kode i <code>experiments/</code>.</li>
+    <li><b>Kun vektorbasert grafikk:</b> Figurer eksporteres som rene vektorfiler som er fullt lesbare i enkelspalteformat.</li>
+    <li><b>Fullstendig revisjonsspor:</b> Alle ablasjonslogger og negative resultater bevares og publiseres sammen med forhåndstrykket.</li>
+  </ul>
+
+  <div class="cards" style="margin-top: 32px;">
+    <a href="approach.html"><b>Metode &rarr;</b><br>Hvordan Majere finjusterer og evaluerer lokale norske modeller.</a>
+    <a href="evaluation.html"><b>Data &amp; benchmarks &rarr;</b><br>NO-FC-benchmarken og evalueringskriterier.</a>
+    <a href="https://tussienorway.github.io/majere-ai-paper/"><b>Interaktiv showcase &rarr;</b><br>Mørk visuell gjennomgang på Tussie Norway.</a>
+  </div>
+</main>
+
+<footer>
+  &copy; 2026 Thomas Austenaa &middot; Uavhengig åpent prosjekt, Norge &middot; Tekst CC BY 4.0, kode Apache-2.0 &middot; Kontakt <a href="mailto:mail@thomasaustenaa.no">mail@thomasaustenaa.no</a> &middot; <a href="https://github.com/tussienorway/majere-site">GitHub Repository</a>
+</footer>
+</body>
+</html>

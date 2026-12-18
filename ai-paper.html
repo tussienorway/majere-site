@@ -2,6 +2,8 @@
 <title>AI-Paper Architecture Pipeline · Majere</title>
 <meta name="description" content="End-to-end 10-skill pipeline for AI architecture research: from adversarial scoping and primary literature extraction to live benchmarks, vector figures, venue LaTeX, and anti-slop review.">
 <link rel="canonical" href="https://majere.austenaa.no/ai-paper.html">
+<link rel="alternate" hreflang="en" href="https://majere.austenaa.no/ai-paper.html">
+<link rel="alternate" hreflang="no" href="https://majere.austenaa.no/ai-paper-no.html">
 <meta property="og:type" content="article">
 <meta property="og:title" content="AI-Paper Architecture Pipeline · Majere">
 <meta property="og:description" content="End-to-end 10-skill pipeline for AI architecture research: from adversarial scoping and primary literature extraction to live benchmarks, vector figures, venue LaTeX, and anti-slop review.">
@@ -9,6 +11,11 @@
 <meta property="og:site_name" content="Majere">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="style.css">
+<style>
+.lang-switch{display:inline-flex;gap:8px;align-items:center;background:var(--soft);border:1px solid var(--line);padding:4px 10px;border-radius:20px;font-size:0.85rem;font-weight:600;margin-bottom:16px}
+.lang-switch a{color:var(--muted);text-decoration:none}.lang-switch a:hover{color:var(--acc)}
+.lang-switch .active{color:var(--fg);text-decoration:underline;pointer-events:none}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -29,6 +36,12 @@
 </header>
 
 <main id="main">
+  <div class="lang-switch" aria-label="Language selector">
+    <span>Language:</span>
+    <span class="active">English</span>
+    <span>&middot;</span>
+    <a href="ai-paper-no.html" hreflang="no">Norsk (Bokmål)</a>
+  </div>
   <h1>AI Architecture Research &amp; Paper Pipeline (<code>ai-paper</code>)</h1>
   <p class="lead">A publication-grade, 7-phase orchestration system designed for Majere AI. It coordinates 10 verified research skills—from adversarial scoping and arXiv baseline extraction to reproducible benchmark runs, clean vector diagrams, and venue-compliant LaTeX compilation.</p>
 
