@@ -1,0 +1,302 @@
+<!doctype html><html lang="no"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gemini CLI for nybegynnere: agent, minne og skills · Majere</title><meta name="description" content="Nybegynnerguide til Gemini CLI: hva en AI-arkitektur er, oppsett, GEMINI.md, Auto-Memory og Agent Skills, forklart fra bunnen av."><link rel="canonical" href="https://majere.austenaa.no/guides.html">
+<meta property="og:type" content="article"><meta property="og:title" content="Gemini CLI for nybegynnere: agent, minne og skills · Majere"><meta property="og:description" content="Nybegynnerguide til Gemini CLI: agent, minne og skills forklart fra bunnen av."><meta property="og:url" content="https://majere.austenaa.no/guides.html"><meta property="og:site_name" content="Majere"><meta name="twitter:card" content="summary">
+<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css">
+<style>
+.toc{columns:2;column-gap:32px;margin:8px 0}@media (max-width:600px){.toc{columns:1}}.toc li{break-inside:avoid}
+.warn{border:2px solid var(--warn);background:#fff8e1;padding:14px 18px;border-radius:8px;margin:20px 0}
+@media (prefers-color-scheme:dark){.warn{background:#2b2300}}
+.arch{display:flex;flex-direction:column;align-items:center;gap:6px;margin:20px 0}
+.arch .node{border:1px solid var(--line);border-radius:8px;padding:10px 16px;background:var(--soft);text-align:center;max-width:560px;width:100%}
+.arch .node b{display:block;color:var(--acc)}.arch .node span{color:var(--muted);font-size:.92rem}
+.arch .person{border-color:var(--acc);border-width:2px}.arch .core{border-color:var(--acc);border-width:2px}
+.arch .down{color:var(--muted);font-size:.9rem}
+.arch .row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;width:100%}
+.arch .row .node{max-width:none}
+.arch .back{width:100%;border:1px dashed var(--line);border-radius:8px;padding:8px 14px;text-align:center;color:var(--muted);font-size:.92rem}
+h3{margin-top:28px}
+</style></head>
+<body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main"><a class="brand" href="index.html">Majere</a><a href="index.html">Overview</a><a href="approach.html">Approach</a><a href="evaluation.html">Data &amp; evaluation</a><a href="roadmap.html">Roadmap</a><a href="compute.html">Compute ask</a><a href="open.html">Open source</a><a href="guides.html" aria-current="page">Guides</a><a href="team.html">Team &amp; contact</a><a href="reviewers.html">For reviewers</a></nav></header><main id="main">
+
+<h1>Gemini CLI for nybegynnere: agent, minne og skills</h1>
+<p class="lead">Nybegynnerguide · Terminal, GEMINI.md, Auto-Memory og Agent Skills. Skrevet for deg som ikke har brukt AI-arkitekturer før.</p>
+
+<nav class="box" aria-label="Innhold i guiden"><b>Innhold</b>
+<ol class="toc">
+<li><a href="#for">Før du begynner: hvem Gemini CLI er for nå</a></li>
+<li><a href="#hva">Hva er en AI-arkitektur, og hva er Gemini CLI?</a></li>
+<li><a href="#arkitektur">Slik henger delene sammen</a></li>
+<li><a href="#begreper">Begreper du møter underveis</a></li>
+<li><a href="#start">Kom i gang steg for steg</a></li>
+<li><a href="#geminimd">GEMINI.md: faste regler for agenten</a></li>
+<li><a href="#automemory">Auto-Memory: hvordan agenten lærer av tidligere samtaler</a></li>
+<li><a href="#skills">Agent Skills: spesialferdigheter ved behov</a></li>
+<li><a href="#sammen">Slik spiller alt sammen: hva bruker du når?</a></li>
+<li><a href="#forste">Dine første 15 minutter</a></li>
+<li><a href="#feller">Vanlige nybegynnerfeller</a></li>
+<li><a href="#kilder">Kilder</a></li>
+</ol></nav>
+
+<h2 id="for">Før du begynner: hvem Gemini CLI er for nå</h2>
+<div class="warn"><p style="margin-top:0"><b>Sjekk hvilken konto du har</b></p>
+<p style="margin-bottom:0">Ifølge den offisielle README-en ble gratis bruk og Google AI Pro/Ultra flyttet fra Gemini CLI til Antigravity CLI 18. juni 2026. Gemini CLI vedlikeholdes nå for organisasjoner med Gemini Code Assist Standard eller Enterprise (i tillegg til eldre betalte API- og Vertex-nøkler). Har du en vanlig gratis Google-konto, er det derfor ikke sikkert du får logget inn.</p></div>
+<p>Guiden forklarer likevel hvordan Gemini CLI er bygget opp, fordi begrepene går igjen i nesten alle AI-agenter: agent, verktøy, kontekst, minnefiler og skills. Forstår du dem her, kjenner du dem igjen andre steder.</p>
+
+<h2 id="hva">Hva er en AI-arkitektur, og hva er Gemini CLI?</h2>
+<p>En AI-arkitektur er rett og slett hvordan delene rundt en AI-modell er satt sammen: hvem som snakker med modellen, hva modellen får lov til å gjøre, og hva den husker. Gemini CLI er en slik arkitektur i en enkel form. Det er en åpen kildekode-agent fra Google som kjører i terminalen.</p>
+<p>Terminalen er et vindu der du skriver kommandoer i stedet for å klikke. CLI står for «command-line interface», altså et kommandolinjeverktøy. Du starter programmet ved å skrive <code>gemini</code> i terminalen, og så skriver du til agenten med vanlige ord.</p>
+<p>En vanlig chatbot i nettleseren svarer med tekst. En agent i terminalen kan i tillegg gjøre ting: lese filene i mappen du står i, skrive nye filer, endre kode og kjøre kommandoer. Før den gjør noe som endrer noe, spør den deg om lov. I dokumentasjonens eget eksempel ber du den gi nytt navn til bilder ut fra hva de viser, og den spør først om tillatelse til å gi filene nytt navn.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Chatbot i nettleseren</th><th>Gemini CLI</th></tr>
+<tr><td>Hvor</td><td>Nettside</td><td>Terminalen, i en mappe på maskinen din</td></tr>
+<tr><td>Kan lese filene dine</td><td>Bare det du laster opp</td><td>Ja, i mappen den kjører i</td></tr>
+<tr><td>Kan skrive filer og kjøre kommandoer</td><td>Som regel ikke</td><td>Ja, etter at du har sagt ja</td></tr>
+<tr><td>Husker over tid</td><td>Avhenger av tjenesten</td><td>Via GEMINI.md, lagrede minner og Auto-Memory</td></tr>
+<tr><td>Ekstra ferdigheter</td><td>Avhenger av tjenesten</td><td>Agent Skills som lastes ved behov</td></tr>
+</table></div>
+
+<h2 id="arkitektur">Slik henger delene sammen</h2>
+<div class="arch" role="img" aria-label="Du sender en prompt til Gemini CLI. Gemini CLI kobler til Gemini-modellen, verktøy, minne, Auto-Memory og Agent Skills. Auto-Memory kan legge til minne og skills etter godkjenning.">
+<div class="node person"><b>Du</b><span>Skriver hva du vil, med vanlige ord</span></div>
+<div class="down">↓ prompt</div>
+<div class="node core"><b>Gemini CLI</b><span>Agenten i terminalen. Kobler sammen alt og spør deg før den endrer noe</span></div>
+<div class="down">↓ bruker</div>
+<div class="row">
+<div class="node"><b>Gemini-modellen</b><span>«Hjernen» som forstår oppgaven og bestemmer neste steg</span></div>
+<div class="node"><b>Verktøy</b><span>Lese og skrive filer, kjøre kommandoer, søke på nettet</span></div>
+<div class="node"><b>Minne</b><span>GEMINI.md og lagrede minner, lastes ved hver prompt</span></div>
+<div class="node"><b>Auto-Memory</b><span>Foreslår nye minner og skills fra tidligere samtaler</span></div>
+<div class="node"><b>Agent Skills</b><span>Oppskrifter som bare lastes når oppgaven passer</span></div>
+</div>
+<div class="back">⇠ Auto-Memory kan legge til i <b>Minne</b> og <b>Agent Skills</b>, men bare etter godkjenning fra deg</div>
+</div>
+<p>Du snakker med Gemini CLI. Den sender oppgaven, sammen med minnet og navnene på skills, til modellen. Trenger modellen å gjøre noe, bruker den et verktøy. Auto-Memory jobber i bakgrunnen og kan foreslå ting til minnet og til skills, men bare hvis du godkjenner dem.</p>
+
+<h2 id="begreper">Begreper du møter underveis</h2>
+<div class="tablewrap"><table>
+<tr><th>Begrep</th><th>Betyr i praksis</th></tr>
+<tr><td>Modell</td><td>Selve AI-en som leser og skriver tekst. Gemini CLI er programmet rundt den.</td></tr>
+<tr><td>Agent</td><td>En AI som ikke bare svarer, men utfører steg med verktøy for å løse en oppgave.</td></tr>
+<tr><td>Verktøy (tools)</td><td>Det agenten bruker for å gjøre ting, for eksempel lese en fil eller kjøre en kommando.</td></tr>
+<tr><td>Kontekstvindu</td><td>Hvor mye tekst modellen kan ha «foran seg» samtidig. Det er derfor det lønner seg å ikke laste alt på en gang.</td></tr>
+<tr><td>Prompt</td><td>Det du skriver til agenten.</td></tr>
+<tr><td>Slash-kommando</td><td>En kommando som starter med /, for eksempel <code>/memory show</code>. Den skrives inne i Gemini CLI.</td></tr>
+<tr><td>GEMINI.md</td><td>En tekstfil med faste instruksjoner som sendes til modellen ved hver prompt.</td></tr>
+<tr><td>Innstillingsfil</td><td><code>settings.json</code>, der du skrur funksjoner av og på.</td></tr>
+</table></div>
+
+<h2 id="start">Kom i gang steg for steg</h2>
+<p>Dette trenger du ifølge installasjonsdokumentasjonen: Node.js 20.0.0 eller nyere, et skall som Bash, Zsh eller PowerShell, og internett. Anbefalte systemer er macOS 15+, Windows 11 24H2+ eller Ubuntu 20.04+, med minst 4 GB RAM.</p>
+<ol>
+<li><b>Installer Gemini CLI.</b> Kjør kommandoen under i terminalen. På macOS og Linux kan du også bruke <code>brew install gemini-cli</code>, og <code>npx @google/gemini-cli</code> kjører det uten å installere.</li>
+<li><b>Gå til mappen du vil jobbe i.</b> Agenten jobber i mappen du starter den fra, så start i prosjektmappen din.</li>
+<li><b>Start Gemini CLI.</b> Skriv <code>gemini</code>.</li>
+<li><b>Logg inn.</b> Når du blir spurt «How would you like to authenticate for this project?», velg «1. Sign in with Google», velg kontoen din og klikk Sign in. Utviklere kan i stedet bruke en Gemini API-nøkkel eller Vertex AI.</li>
+<li><b>Skriv din første beskjed.</b> For eksempel: «Gi meg en oppsummering av filene i denne mappen.» Les hva den vil gjøre, og godkjenn bare det du er enig i.</li>
+</ol>
+<pre><code>npm install -g @google/gemini-cli
+gemini</code></pre>
+<p>Vil du sjekke hvor mye du har brukt av kvoten din, skriver du <code>/stats model</code> inne i Gemini CLI.</p>
+
+<h2 id="geminimd">GEMINI.md: faste regler for agenten</h2>
+<p>I stedet for å gjenta de samme instruksjonene i hver prompt, kan du skrive dem én gang i en fil som heter <code>GEMINI.md</code>. Innholdet sendes til modellen sammen med hver prompt. Filene lastes i denne rekkefølgen og slås sammen:</p>
+<ul>
+<li><b>Globalt:</b> <code>~/.gemini/GEMINI.md</code> gjelder alle prosjektene dine.</li>
+<li><b>Prosjekt og arbeidsområde:</b> <code>GEMINI.md</code> i prosjektmappen og mappene over.</li>
+<li><b>Ved behov:</b> når agenten åpner en fil eller mappe, ser den også etter <code>GEMINI.md</code> der og i mappene over.</li>
+</ul>
+<pre><code># Prosjektinstruksjoner
+
+- Svar alltid på norsk bokmål.
+- Vær kort. Ikke forklar grunnleggende ting.
+- Ikke slett filer uten å spørre først.</code></pre>
+<p>Med <code>/memory show</code> ser du alt som er lastet inn, og med <code>/memory reload</code> laster du filene på nytt etter at du har endret dem.</p>
+
+<h2 id="automemory">Auto-Memory: hvordan agenten lærer av tidligere samtaler</h2>
+<p>Auto-Memory er en eksperimentell funksjon som går gjennom tidligere samtaler med Gemini CLI i bakgrunnen. Den leter etter fakta, preferanser og arbeidsmåter som går igjen, og foreslår to ting: endringer i minnet (som .patch-filer) og gjenbrukbare skills (som SKILL.md-filer). Du går gjennom hvert forslag før det blir tilgjengelig.</p>
+<div class="tablewrap"><table>
+<tr><th></th><th>Samtalehistorikk</th><th>GEMINI.md</th><th>Auto-Memory</th></tr>
+<tr><td>Hva</td><td>Det som er sagt i økten</td><td>Regler du skriver selv</td><td>Forslag hentet fra gamle økter</td></tr>
+<tr><td>Hvem bestemmer</td><td>Skjer av seg selv</td><td>Du</td><td>Den foreslår, du godkjenner</td></tr>
+<tr><td>Når</td><td>Mens du jobber</td><td>Lastes ved hver prompt</td><td>Ved oppstart, for økter som har vært inaktive i minst 3 timer</td></tr>
+</table></div>
+<p>Auto-Memory erstatter ikke at du ber agenten huske noe. Skriver du for eksempel «Husk at jeg foretrekker const fremfor let», lagrer agenten det selv i riktig minnefil. Auto-Memory finner i stedet kandidater på egen hånd, og bruker dem aldri uten ditt ja.</p>
+
+<h3>Slik skrur du det på</h3>
+<ol>
+<li><b>Åpne innstillingsfilen.</b> Globalt: <code>~/.gemini/settings.json</code>. Bare for ett prosjekt: <code>.gemini/settings.json</code> i prosjektmappen.</li>
+<li><b>Legg inn innstillingen under.</b> Auto-Memory er av som standard.</li>
+<li><b>Start Gemini CLI på nytt.</b> Tjenesten som henter ut forslag, starter når økten starter.</li>
+</ol>
+<pre><code>{
+  "experimental": {
+    "autoMemory": true
+  }
+}</code></pre>
+<p>For at det skal være noe å lære av, trengs minst én prosjektøkt med 10 eller flere meldinger fra deg, som har vært inaktiv. Aktive økter, korte økter og underagent-økter blir ignorert.</p>
+
+<h3>Hva som skjer i bakgrunnen</h3>
+<ol>
+<li><b>Sjekk av økter.</b> Tidligere samtaler ligger i <code>~/.gemini/tmp/&lt;project&gt;/chats/</code>. Bare økter som har vært inaktive i minst tre timer og har minst 10 meldinger fra deg, blir vurdert.</li>
+<li><b>Lås.</b> En låsefil sørger for at bare én gjennomgang kjører om gangen, selv om du har flere vinduer åpne.</li>
+<li><b>Forslag lages.</b> En egen bakgrunnsagent leser øktene og lager forslag. Den lager ingenting hvis bevisene ikke er sterke, så ofte kommer det ingen forslag.</li>
+<li><b>Sikkerhetsgrenser.</b> Forslagene legges i en innboks. Auto-Memory kan ikke selv endre aktive minnefiler, innstillinger, innloggingsdetaljer eller prosjektets GEMINI.md.</li>
+<li><b>Kontroll.</b> Forslagene blir sjekket før du ser dem, og minneendringer brukes først når du godkjenner dem.</li>
+<li><b>Varsel.</b> Når det finnes nye forslag, får du en melding om hvor mange som venter.</li>
+</ol>
+
+<h3>Slik går du gjennom forslagene</h3>
+<p>Skriv <code>/memory inbox</code> inne i Gemini CLI for å åpne innboksen. Der er forslagene delt i nye skills, oppdateringer av skills og minneoppdateringer. Du kan:</p>
+<ul>
+<li>Lese hele SKILL.md-forslaget før du bestemmer deg.</li>
+<li>Flytte en skill til brukermappen <code>~/.gemini/skills/</code> eller prosjektmappen <code>.gemini/skills/</code>.</li>
+<li>Forkaste en skill du ikke vil ha.</li>
+<li>Bruke eller avvise et .patch-forslag til en skill som finnes.</li>
+<li>Se gjennom minneendringer før de rører aktive filer.</li>
+<li>Bruke eller avvise private og globale minneendringer. Private gjelder prosjektets minnemappe, globale bare din personlige <code>~/.gemini/GEMINI.md</code>.</li>
+</ul>
+<p>Skills du har flyttet inn, blir synlige fra neste økt. Godkjente minneendringer lastes inn på nytt i den økten du er i.</p>
+
+<h3>Slå av, personvern og begrensninger</h3>
+<p>For å slå av Auto-Memory setter du verdien tilbake til <code>false</code> og starter Gemini CLI på nytt:</p>
+<pre><code>{
+  "experimental": {
+    "autoMemory": false
+  }
+}</code></pre>
+<ul>
+<li>Den leser bare samtale-filer som allerede ligger lokalt på maskinen din.</li>
+<li>Utdrag fra samtalene kan likevel sendes til modellen når forslagene lages.</li>
+<li>Bakgrunnsagenten er bedt om å fjerne hemmeligheter, tokens og innloggingsdetaljer.</li>
+<li>Forslagene lastes ikke inn i noen økt før du har godkjent dem.</li>
+<li>Den henter ikke noe fra økten du er i nå, bare fra økter som har vært inaktive i tre timer eller mer.</li>
+<li>Delte instruksjoner i prosjektets GEMINI.md kan ikke lages automatisk.</li>
+<li>Innboksen lagres per prosjekt. En skill funnet i ett prosjekt vises ikke i et annet før du flytter den til <code>~/.gemini/skills/</code>.</li>
+</ul>
+
+<h3>Hva er lurt å la den huske?</h3>
+<ul>
+<li>Kommandoer du bruker hver gang for å sjekke at noe fungerer.</li>
+<li>Lokale begrensninger, for eksempel at en bestemt mappe ikke skal røres.</li>
+<li>Arbeidsmåter du har forklart agenten mer enn én gang.</li>
+<li>Løsninger på prosjektspesifikke feller, slik at neste økt unngår dem.</li>
+<li>Egne notater om prosjektet som fortsatt gjelder senere.</li>
+</ul>
+
+<h2 id="skills">Agent Skills: spesialferdigheter ved behov</h2>
+<p>En Agent Skill er en mappe med en fil som heter <code>SKILL.md</code>. Den inneholder instruksjoner for hvordan en bestemt oppgave skal gjøres, og kan også ha med skript og maler. Skills bygger på den åpne standarden Agent Skills.</p>
+<p>Forskjellen fra GEMINI.md er når innholdet lastes. GEMINI.md gir fast bakgrunn som alltid er med. En skill er kunnskap ved behov: ved oppstart får modellen bare navnet og beskrivelsen til hver skill. Først når en oppgave passer til beskrivelsen, lastes hele innholdet. Slik kan du ha mange skills uten å fylle opp kontekstvinduet.</p>
+<ol>
+<li><b>Oppdagelse.</b> Ved oppstart finner Gemini CLI skills og legger navn og beskrivelse inn i instruksjonene til modellen.</li>
+<li><b>Aktivering.</b> Når en oppgave passer til beskrivelsen, ber modellen om å aktivere skillen.</li>
+<li><b>Samtykke.</b> Du får spørsmål om å godkjenne, med navn, formål og hvilken mappe skillen får tilgang til.</li>
+<li><b>Innlasting.</b> Når du sier ja, legges innholdet i SKILL.md inn i samtalen, og agenten får lese filene i skill-mappen.</li>
+<li><b>Utførelse.</b> Modellen løser oppgaven med skillens instruksjoner.</li>
+</ol>
+
+<h3>Hvor skills ligger</h3>
+<div class="tablewrap"><table>
+<tr><th>Nivå</th><th>Plassering</th><th>Gjelder</th></tr>
+<tr><td>Innebygd</td><td>Følger med Gemini CLI</td><td>Alltid</td></tr>
+<tr><td>Utvidelser</td><td>Inne i installerte extensions</td><td>Når utvidelsen er installert</td></tr>
+<tr><td>Bruker</td><td><code>~/.gemini/skills/</code> eller <code>~/.agents/skills/</code></td><td>Alle prosjektene dine</td></tr>
+<tr><td>Prosjekt</td><td><code>.gemini/skills/</code> eller <code>.agents/skills/</code></td><td>Bare dette prosjektet, kan deles via versjonskontroll</td></tr>
+</table></div>
+<p>Har to skills samme navn, vinner den fra nivået lenger ned i tabellen. Innenfor samme nivå vinner <code>.agents/skills/</code> over <code>.gemini/skills/</code>. Skills i prosjektets <code>.gemini/skills/</code> lastes bare når mappen er merket som klarert (trusted).</p>
+
+<h3>Mappestruktur og SKILL.md</h3>
+<pre><code>my-skill/
+├── SKILL.md       (påkrevd) instruksjoner og metadata
+├── scripts/       (valgfritt) skript som kan kjøres
+├── references/    (valgfritt) dokumentasjon
+└── assets/        (valgfritt) maler og andre ressurser</code></pre>
+<p>Bare SKILL.md er påkrevd. Øverst i filen står metadata mellom to linjer med <code>---</code>, kalt frontmatter. Den må ha både <code>name</code> og <code>description</code>, og den må være det aller første i filen. <code>description</code> er viktigst, fordi det er ut fra den Gemini avgjør når skillen skal brukes. Navnet kommer fra <code>name</code>-feltet, ikke fra mappenavnet.</p>
+<p>Et lite eksempel på en skill for ukentlig rapport i prosjektet (<code>.gemini/skills/ukerapport/SKILL.md</code>):</p>
+<pre><code>---
+name: ukerapport
+description:
+  Lager en kort ukentlig rapport. Bruk når brukeren ber om
+  "ukerapport", "oppsummer uken" eller "skriv rapport".
+---
+
+# Instruksjoner for ukerapport
+
+Når denne skillen er aktiv, skal du:
+
+1. Lese filene i mappen og finne hva som er endret denne uken.
+2. Skrive rapporten på norsk bokmål med overskriftene "Gjort", "Pågår" og "Neste steg".
+3. Holde rapporten under én side og spørre før du lagrer den som fil.</code></pre>
+<p>Vil du ikke skrive filene selv, kan du be den innebygde skillen <code>skill-creator</code> om hjelp, for eksempel: «Lag en ny skill som heter ukerapport som oppsummerer uken.»</p>
+
+<h3>Kommandoer for skills</h3>
+<p>Inne i en økt med Gemini CLI:</p>
+<div class="tablewrap"><table>
+<tr><th>Kommando</th><th>Hva den gjør</th></tr>
+<tr><td><code>/skills list</code></td><td>Viser skills som er funnet. Legg til <code>all</code> for innebygde, eller <code>nodesc</code> for å skjule beskrivelser.</td></tr>
+<tr><td><code>/skills reload</code></td><td>Leter etter nye eller endrede skills uten omstart. <code>/skills refresh</code> gjør det samme.</td></tr>
+<tr><td><code>/skills disable &lt;name&gt;</code></td><td>Hindrer at en skill blir brukt.</td></tr>
+<tr><td><code>/skills enable &lt;name&gt;</code></td><td>Slår på en skill som er slått av igjen.</td></tr>
+<tr><td><code>/skills link &lt;path&gt;</code></td><td>Kobler til en skill du holder på å lage. Valgfritt <code>--scope user</code> eller <code>workspace</code>.</td></tr>
+</table></div>
+<p><code>/skills disable</code> og <code>/skills enable</code> gjelder brukernivået som standard. Legg til <code>--scope workspace</code> for prosjektet.</p>
+<p>Fra terminalen, utenfor Gemini CLI:</p>
+<pre><code>gemini skills list --all
+gemini skills install https://github.com/user/my-awesome-skill
+gemini skills install https://github.com/user/my-awesome-skill --scope workspace
+gemini skills link ./path/to/my-skill
+gemini skills uninstall &lt;name&gt;</code></pre>
+<p>Installasjon havner på brukernivået som standard. <code>--scope workspace</code> installerer bare for prosjektet, og <code>--consent</code> hopper over bekreftelsen ved installasjon.</p>
+
+<h2 id="sammen">Slik spiller alt sammen: hva bruker du når?</h2>
+<div class="tablewrap"><table>
+<tr><th></th><th>Vanlig prompt</th><th>GEMINI.md</th><th>Auto-Memory</th><th>Agent Skills</th></tr>
+<tr><td>Hva det er</td><td>En vanlig beskjed eller et spørsmål du skriver rett i samtalen.</td><td>Faste regler og bakgrunnsinformasjon i en tekstfil som lastes inn ved hver prompt.</td><td>En eksperimentell funksjon som går gjennom tidligere samtaler i bakgrunnen og foreslår varige minner og gjenbrukbare skills.</td><td>En mappe med en SKILL.md-fil: en oppskrift på hvordan en bestemt oppgave skal løses.</td></tr>
+<tr><td>Når du bruker det</td><td>Når oppgaven gjelder akkurat nå, og du ikke trenger å gjenta den senere.</td><td>Når noe alltid skal gjelde: stil, språk, verktøyvalg eller hva agenten ikke skal gjøre.</td><td>Når du merker at du forklarer det samme om og om igjen, og vil at agenten skal foreslå hva som er verdt å huske.</td><td>Når en oppgave har flere faste steg, og du vil at den skal gjøres likt hver gang.</td></tr>
+<tr><td>Hvor det gjelder</td><td>Bare i den samtalen du er i. Neste gang må du si det på nytt.</td><td>Globalt i <code>~/.gemini/GEMINI.md</code>, i prosjektmappen <code>./GEMINI.md</code> eller i en undermappe.</td><td>Forslagene havner i en innboks per prosjekt, og ingenting brukes før du godkjenner det med <code>/memory inbox</code>.</td><td>For alle prosjekter i <code>~/.gemini/skills/</code>, eller bare i dette prosjektet i <code>.gemini/skills/</code>.</td></tr>
+<tr><td>Eksempel</td><td>«Kombiner de to CSV-filene til én, med hvert år i sin egen kolonne.»</td><td>«Svar alltid på norsk. Ikke skriv egendefinert CSS.»</td><td>Du har flere ganger forklart hvordan du sjekker at prosjektet fungerer. Auto-Memory foreslår å lagre kommandoen.</td><td>En skill for ukentlig rapport som alltid skal følge samme mal.</td></tr>
+</table></div>
+<div class="tablewrap"><table>
+<tr><th></th><th>Varer</th><th>Lastes</th><th>Hvem lager det</th></tr>
+<tr><td>Vanlig prompt</td><td>Én samtale</td><td>Når du skriver den</td><td>Du</td></tr>
+<tr><td>GEMINI.md</td><td>Hver økt</td><td>Ved hver prompt</td><td>Du</td></tr>
+<tr><td>Auto-Memory</td><td>Etter godkjenning</td><td>I bakgrunnen ved oppstart</td><td>Agenten foreslår, du godkjenner</td></tr>
+<tr><td>Agent Skills</td><td>Til du fjerner den</td><td>Bare når oppgaven passer</td><td>Du, eller Auto-Memory som forslag</td></tr>
+</table></div>
+
+<h2 id="forste">Dine første 15 minutter</h2>
+<ol>
+<li><b>Minutt 0–3: Installer og start.</b> Kjør <code>npm install -g @google/gemini-cli</code>, gå til en mappe og skriv <code>gemini</code>.</li>
+<li><b>Minutt 3–5: Logg inn.</b> Velg «Sign in with Google» og følg innloggingen i nettleseren.</li>
+<li><b>Minutt 5–8: Still et enkelt spørsmål.</b> Be den forklare hva som ligger i mappen, og se hvordan den ber om lov før den leser filer.</li>
+<li><b>Minutt 8–11: Lag en GEMINI.md.</b> Skriv to–tre faste ønsker i en <code>GEMINI.md</code> i mappen, start på nytt og sjekk med <code>/memory show</code>.</li>
+<li><b>Minutt 11–14: Se på skills.</b> Skriv <code>/skills list</code> og se hvilke skills som finnes. Lag gjerne en enkel skill etter eksempelet over.</li>
+<li><b>Minutt 14–15: Auto-Memory senere.</b> Skru det på hvis du vil, men det gir først forslag etter at du har hatt lengre økter.</li>
+</ol>
+
+<h2 id="feller">Vanlige nybegynnerfeller</h2>
+<ul>
+<li><b>Godkjenne alt uten å lese.</b> Agenten kan endre og slette filer, så les hva den ber om lov til.</li>
+<li><b>Forvente at Auto-Memory virker med en gang.</b> Det er av som standard, krever omstart og ser bare på økter som har vært inaktive i tre timer.</li>
+<li><b>Tro at Auto-Memory endrer ting selv.</b> Alt ligger i innboksen til du godkjenner det med <code>/memory inbox</code>.</li>
+<li><b>Fylle GEMINI.md med for mye.</b> Hold reglene korte og konkrete, og si gjerne hva agenten ikke skal gjøre.</li>
+<li><b>Endre GEMINI.md mens økten kjører og lure på hvorfor ingenting skjer.</b> Kjør <code>/memory reload</code>.</li>
+<li><b>Skrive skill.md i stedet for SKILL.md, eller legge tekst før frontmatter.</b> Da blir skillen hoppet over uten beskjed.</li>
+<li><b>Legge SKILL.md for dypt i mappene.</b> Den blir bare funnet rett i skills-mappen eller én mappe ned.</li>
+<li><b>Glemme at skills i prosjektet bare lastes når mappen er klarert.</b></li>
+</ul>
+
+<h2 id="kilder">Kilder</h2>
+<ol class="refs">
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/auto-memory.md">Auto Memory</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/using-agent-skills.md">Managing Agent Skills</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/">Gemini CLI (README)</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/skills.md">Agent Skills (oversikt)</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/creating-skills.md">Creating Agent Skills</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/tutorials/skills-getting-started.md">Get started with Agent Skills</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/gemini-md.md">Provide context with GEMINI.md files</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/cli/tutorials/memory-management.md">Manage context and memory</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/index.md">Get started with Gemini CLI</a> · GitHub · google-gemini/gemini-cli</li>
+<li><a href="https://github.com/google-gemini/gemini-cli/blob/main/docs/get-started/installation.mdx">Gemini CLI installation, execution, and releases</a> · GitHub · google-gemini/gemini-cli</li>
+</ol>
+<p class="lead" style="font-size:.95rem">Laget 18. desember 2026, basert på den offisielle dokumentasjonen i main-branchen. Kommandoer og innstillinger kan endre seg i nye versjoner.</p>
+</main><footer>© 2026 Thomas Austenaa · Independent open project, Norway · Text CC BY 4.0, code Apache-2.0 · Contact <a href="mailto:mail@thomasaustenaa.no">mail@thomasaustenaa.no</a> · <a href="https://github.com/tussienorway/majere-nofc">GitHub</a></footer></body></html>
