@@ -14,14 +14,16 @@ document.querySelectorAll('[data-case]').forEach(btn => btn.addEventListener('cl
   [['caseTitle','title'],['ask','ask'],['answer','answer'],['explain','explain']].forEach(([id,key]) => byId(id).textContent = e[key]);
   byId('project').href = 'https://tussienorway.github.io/'+e.link; byId('project').textContent=e.text;
 }));
-const task=byId('task'), model=byId('model'), bodyText=byId('bodyText'), email=byId('email'), status=byId('status');
+const task=byId('task'), model=byId('model'), pack=byId('pakkevalg'), maintenance=byId('vedlikehold'), bodyText=byId('bodyText'), email=byId('email'), status=byId('status');
 function updateDraft(){
-  const body = ['Hei Thomas,','','Jeg ønsker å diskutere et oppsett for en AI-agent.','','Oppgave: '+(task.value.trim()||'[Beskriv oppgaven]'),'Ønsket modell: '+model.value,'','Kan vi avklare oppsett, driftsansvar og kostnader?','','Hilsen','[Ditt navn]'].join('\n');
+  const body = ['Hei Thomas,','','Jeg ønsker et uforpliktende tilbud på AI-agenter.','','Ønsket pakke: '+pack.value,'Vedlikehold: '+maintenance.value,'Oppgave: '+(task.value.trim()||'[Beskriv oppgaven]'),'Ønsket modell: '+model.value,'','Kan vi avklare oppsett, driftsansvar og kostnader?','','Hilsen','[Ditt navn]'].join('\n');
   bodyText.value=body;
-  email.href='mailto:majere@austenaa.no?subject='+encodeURIComponent('Forespørsel om AI-agent')+'&body='+encodeURIComponent(body);
-  status.textContent='Du sender selv fra e-postappen. Siden sender ingenting.';
+  email.href='mailto:majere@austenaa.no?subject='+encodeURIComponent('Forespørsel om AI-agent – '+pack.value)+'&body='+encodeURIComponent(body);
+  status.textContent='Du sender selv fra e-postappen. Forespørselen er uforpliktende, og siden sender ingenting.';
 }
-task.addEventListener('input', updateDraft); model.addEventListener('change',updateDraft);updateDraft();
+task.addEventListener('input', updateDraft); model.addEventListener('change',updateDraft); pack.addEventListener('change',updateDraft); maintenance.addEventListener('change',updateDraft);
+document.querySelectorAll('[data-package]').forEach(link=>link.addEventListener('click',()=>{pack.value=link.dataset.package;updateDraft();}));
+updateDraft();
 byId('copy').addEventListener('click',async () => {
   try { await navigator.clipboard.writeText(bodyText.value); status.textContent='Utkast kopiert. Du sender selv.'; }
   catch { byId('draft').open=true;bodyText.focus();bodyText.select();status.textContent='Utkastet er markert. Kopier teksten manuelt.'; }
