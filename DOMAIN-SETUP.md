@@ -1,6 +1,3 @@
-# Custom domain: majere.thomasaustenaa.no
-The DNS for thomasaustenaa.no is managed at domene.no.
-1. At domene.no, under thomasaustenaa.no → DNS, add a CNAME record: `majere` → `tussienorway.github.io.`
-2. Check that it resolves with `dig majere.thomasaustenaa.no CNAME`.
-3. Merge this PR, then go to Settings → Pages, check that the custom domain is majere.thomasaustenaa.no, and tick "Enforce HTTPS" once the certificate has been issued.
-Merge only after the record resolves. Otherwise the github.io URL redirects to a domain that doesn't exist.
+# Majere – domeneoversikt
+Kontrollert 1. januar 2027. Aktiv nettside: https://majere.austenaa.no/ fra tussienorway/majere-site. Repositoryet har Pages aktivert, og den offentlige forsiden samsvarte med index.html i main. CNAME skal fortsatt være majere.austenaa.no. Det andre repositoryet, majere-austenaa, har samme filverdi men Pages er deaktivert. 
+Ingen DNS-, Pages- eller HTTPS-innstillinger er endret. Kontroller gjeldende Pages-kilde, domenet og HTTPS før eventuell publisering etter eierens godkjenning. Ikke aktiver Pages for det andre repositoryet med det samme domenet.

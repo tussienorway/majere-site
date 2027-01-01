@@ -1,24 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Norwegian LLMs with reliable tool calling · Majere</title><meta name="description" content="Open project: fine-tuning a 7–8B open model for Norwegian (Bokmål and Nynorsk) and reliable function calling, sized to run locally on a single 16 GB GPU. Open data, open evaluation, honest compute plan."><link rel="canonical" href="https://majere.thomasaustenaa.no/">
-<meta property="og:type" content="website"><meta property="og:title" content="Norwegian LLMs with reliable tool calling · Majere"><meta property="og:description" content="Open project: fine-tuning a 7–8B open model for Norwegian (Bokmål and Nynorsk) and reliable function calling, sized to run locally on a single 16 GB GPU. Open data, open evaluation, honest compute plan."><meta property="og:url" content="https://majere.thomasaustenaa.no/"><meta property="og:site_name" content="Majere"><meta name="twitter:card" content="summary">
-<link rel="icon" href="favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="style.css"></head>
-<body><a class="skip" href="#main">Skip to content</a><header><nav aria-label="Main"><a class="brand" href="index.html">Majere</a><a href="index.html" aria-current="page">Overview</a><a href="approach.html">Approach</a><a href="evaluation.html">Data & evaluation</a><a href="roadmap.html">Roadmap</a><a href="compute.html">Compute ask</a><a href="open.html">Open source</a><a href="guides.html">Guides</a><a href="ai-paper.html">AI-Paper</a><a href="team.html">Team & contact</a><a href="reviewers.html">For reviewers</a></nav></header><main id="main">
-
-<h1>A small open model that speaks good Norwegian and calls tools reliably, running on one 16 GB GPU</h1>
-<p class="lead">Majere is an independent, open project to fine-tune a 7–8B open-weight language model for <b>Norwegian Bokmål and Nynorsk</b> and for <b>reliable function/tool calling</b>, quantised so it runs locally on a single consumer GPU with 16 GB of VRAM.</p>
-<h2>The problem</h2>
-<ul><li><b>Small open models are weak in Norwegian</b>, especially Nynorsk. Strong Norwegian models exist (e.g. NorMistral from the University of Oslo), but they are not trained for tool calling.</li>
-<li><b>Models that are good at tool calling are trained mostly in English.</b> Asked in Norwegian, they get worse at picking the right function, filling in arguments (dates, addresses, amounts) and producing valid JSON.</li>
-<li><b>Running locally matters.</b> Public bodies, schools and small businesses in Norway often can't send data to foreign cloud APIs. A model that fits on one 16 GB card can run on-premise.</li></ul>
-<h2>What we will deliver</h2>
-<ul><li>Open LoRA adapters and merged 4-bit (GGUF/AWQ) models that run on a 16 GB GPU.</li>
-<li>An open <b>Norwegian function-calling benchmark</b> in Bokmål and Nynorsk, since none exists today as far as we have found.</li>
-<li>A fully reproducible training and evaluation pipeline, with configs, seeds, logs and every result, <b>including negative ones</b>.</li></ul>
-<div class="box"><h2 style="margin-top:0;border:0">Why fund this</h2><ul>
-<li><b>Concrete and measurable:</b> standard public benchmarks (NorEval, EuroEval, BFCL) plus a new Norwegian tool-calling test set.</li>
-<li><b>Cheap to start, compute-bound to finish:</b> the pilot runs on our own 16 GB GPU. The grant pays for the full-data runs and ablations a single card can't do in reasonable time.</li>
-<li><b>Open by default:</b> Apache-2.0 base models, permissively licensed data, and open weights and code.</li>
-<li><b>Real use:</b> local Norwegian assistants that can actually take actions (calendar, forms, search), without cloud lock-in.</li></ul></div>
-<h2>Status (honest)</h2><div class="tablewrap"><table><tr><th>Item</th><th>Status</th></tr><tr><td>Project plan, data and benchmark selection</td><td><span class="tag">DONE</span> (this site)</td></tr><tr><td>NO-FC v0 benchmark + evaluator + pilot scripts</td><td><span class="tag">DONE</span> (<a href="https://github.com/tussienorway/majere-nofc">majere-nofc</a>)</td></tr><tr><td>NO-FC v1 benchmark (120 tasks, 80/40 split)</td><td><span class="tag">DONE</span> (<a href="https://github.com/tussienorway/majere-nofc">majere-nofc</a> main)</td></tr><tr><td>Pilot on a single 16 GB GPU (QLoRA, 7–8B)</td><td><span class="tag">SMOKE RUN DONE</span> Qwen3-8B, 50 steps: 9.4 GiB peak VRAM, ~327 tokens/s, 15.3 s/step. Full pilot next.</td></tr><tr><td>Scaled training run (needs grant compute)</td><td><span class="tag">NOT STARTED</span></td></tr><tr><td>First baseline (no fine-tuning)</td><td><span class="tag">DONE</span> NO-FC v1 test (40 held-out): qwen3:8b (thinking off) 0.825 (33/40); NorMistral-11B-thinking (prompt tools) 0.325 (13/40). See <a href="evaluation.html#baseline">Data &amp; evaluation</a></td></tr><tr><td>Fine-tuned results</td><td><span class="tag">NONE YET</span></td></tr></table></div>
-<div class="cards"><a href="reviewers.html"><b>For reviewers →</b><br>The ask, milestones and deliverables on one page.</a><a href="approach.html"><b>Approach →</b><br>Base model choice, training method, why 16 GB.</a><a href="compute.html"><b>Compute ask →</b><br>GPU-hour estimate and how it was calculated.</a></div>
-</main><footer>© 2026 Thomas Austenaa · Independent open project, Norway · Text CC BY 4.0, code Apache-2.0 · Contact <a href="mailto:mail@thomasaustenaa.no">mail@thomasaustenaa.no</a> · <a href="https://github.com/tussienorway/majere-nofc">GitHub</a></footer></body></html>
+<!doctype html>
+<html lang="nb">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ferdig oppsatte AI-agenter | Majere Austenaa</title>
+  <meta name="description" content="Majere Austenaa i Grimstad setter opp AI-agenter på virtuelle maskiner. Se eksempler og fortell hva du vil bruke agenten til.">
+  <link rel="canonical" href="https://majere.austenaa.no/">
+  <meta property="og:url" content="https://majere.austenaa.no/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="AI-agenter, ferdig satt opp | Majere Austenaa">
+  <meta property="og:description" content="Se hvordan en virtuell maskin, en AI-modell og arbeidsregler kan settes sammen for din bedrift.">
+  <meta property="og:locale" content="nb_NO">
+  <meta name="theme-color" content="#fffbf1">
+  <link rel="icon" href="majere/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="majere/side.css">
+</head>
+<body id="topp">
+<a href="#innhold" class="skip">Hopp til innhold</a>
+<svg xmlns="http://www.w3.org/2000/svg" class="symbols" aria-hidden="true">
+  <symbol id="brev" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="3"/><path d="m3 6 8 6a2 2 0 0 0 2 0l8-6"/></symbol>
+  <symbol id="pote" viewBox="0 0 28 26"><g fill="currentColor" stroke="none"><ellipse cx="10" cy="5" rx="2.8" ry="4"/><ellipse cx="18" cy="5" rx="2.8" ry="4"/><ellipse cx="4" cy="11" rx="2.8" ry="3.8" transform="rotate(-25 4 11)"/><ellipse cx="24" cy="11" rx="2.8" ry="3.8" transform="rotate(25 24 11)"/><path d="M6 18Q14 4 22 18C25 24 20 26 16 24Q14 23 12 24C8 26 3 24 6 18"/></g></symbol>
+</svg>
+<header>
+  <div class="wrap top">
+    <a class="brand" href="#topp"><img src="majere/logo.svg" alt="" width="43" height="43">Majere</a>
+    <nav aria-label="Hovedmeny" id="meny">
+      <a href="#oppsett">Slik fungerer det</a>
+      <a href="#eksempler">Eksempler</a>
+      <a href="#sporsmal">Vanlige spørsmål</a>
+    </nav>
+    <a class="btn dark" href="#kontakt"><svg aria-hidden="true"><use href="#brev"/></svg>Ta kontakt</a>
+    <button class="menu" type="button" aria-label="Meny" aria-controls="meny" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 5h20M2 12h20M2 19h20"/></svg></button>
+  </div>
+</header>
+<main id="innhold">
+  <section class="wrap hero" aria-labelledby="overskrift">
+    <div class="intro">
+      <div class="label"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Majere Austenaa · Grimstad</div>
+      <h1 id="overskrift">AI-agenter,<br><span>ferdig satt opp.</span></h1>
+      <p>Vi setter opp en AI-agent på en virtuell maskin og kobler den til en modell som Claude eller Gemini. Du velger oppgaven og hva agenten får gjøre.</p>
+      <div class="actions">
+        <a href="#kontakt" class="btn">Beskriv behovet ditt</a>
+        <a href="#eksempler" class="btn outline"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m10 8 6 4-6 4z" fill="currentColor" stroke-width="1"/></svg>Prøv et eksempel</a>
+      </div>
+    </div>
+    <figure>
+      <img src="majere/tussie-og-somalia.webp" width="1536" height="1024" fetchpriority="high" alt="Røde Tussie trykker forsiktig på tastaturet mens svarte Somalia følger med. Bak dem ligger skjærgården.">
+      <figcaption><span><svg aria-hidden="true"><use href="#pote"/></svg>Tussie</span><span><svg aria-hidden="true"><use href="#pote"/></svg>Somalia</span></figcaption>
+    </figure>
+  </section>
+  <section id="oppsett" aria-label="Slik fungerer det">
+    <div class="wrap features">
+      <article>
+        <div class="circle"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="4" y="6" width="32" height="12" rx="3"/><rect x="4" y="22" width="32" height="12" rx="3"/><path d="M10 12h1m4 0h1m-6 16h1m4 0h1M26 12h4m-4 16h4"/></svg></div>
+        <div><h2>Virtuell maskin</h2><p>Agenten får et eget sted å kjøre. Vi avtaler kapasitet og hvem som står for driften.</p></div>
+      </article>
+      <article>
+        <div class="circle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 10v6m-5 7-6 4m16-4 6 4"/><circle cx="20" cy="21" r="6"/><circle cx="20" cy="6" r="4"/><circle cx="7" cy="29" r="4"/><circle cx="33" cy="29" r="4"/></svg></div>
+        <div><h2>Modellvalg</h2><p>Vi vurderer Claude, Gemini eller en lokal modell ut fra oppgaven, dataene og budsjettet.</p></div>
+      </article>
+      <article>
+        <div class="circle"><svg viewBox="0 0 40 40" aria-hidden="true"><path d="M20 3c5 4 8 5 14 6v10c0 9-9 15-14 18C15 34 6 28 6 19V9c6-1 9-2 14-6Z"/><path d="m14 20 4 4 9-10"/></svg></div>
+        <div><h2>Du bestemmer</h2><p>Vi avklarer hva agenten kan lese, hva den kan endre, og når den skal spørre deg først.</p></div>
+      </article>
+    </div>
+  </section>
+  <section class="wrap examples block" id="eksempler">
+    <div>
+      <div class="label">Tussie og Somalia viser vei</div>
+      <h2>Hva kan en agent gjøre?</h2>
+      <p>Velg et eksempel fra prosjektene våre. Samtalene er skrevet på forhånd og bruker oppdiktede data.</p>
+      <div class="choices" role="group" aria-label="Velg eksempel">
+        <button aria-pressed="true" data-case="0">Mailvakt</button>
+        <button aria-pressed="false" data-case="1">Hermes</button>
+        <button aria-pressed="false" data-case="2">AI Lab</button>
+      </div>
+    </div>
+    <div class="sample" aria-live="polite" aria-atomic="true">
+      <div class="sampleTitle"><h3 id="caseTitle">Finn fristen i innboksen</h3><small>Simulering</small></div>
+      <div class="speech"><strong>Tussie</strong><p id="ask">Oi, var det en frist i den e-posten om intervjuet?</p></div>
+      <div class="speech"><strong>Somalia</strong><p id="answer">Ja. Du må bekrefte innen torsdag kl. 12. Jeg har bare lest meldingen. Du må svare selv.</p></div>
+      <p id="explain">Mailvakt er et eksempel på en agent som leter etter viktige meldinger med bare lesetilgang.</p>
+      <a id="project" href="https://tussienorway.github.io/mailvakt/" target="_blank" rel="noopener noreferrer">Les om Mailvakt på Tussie Norway</a>
+    </div>
+  </section>
+  <section id="sporsmal" class="wrap block faq">
+    <h2>Vanlige spørsmål</h2>
+    <div>
+      <details><summary>Hva betyr «ferdig satt opp»?</summary><p>Vi konfigurerer den virtuelle maskinen, kobler agenten til avtalt modell og setter opp reglene for oppgaven. Tilgang til for eksempel e-post må avtales og godkjennes separat.</p></details>
+      <details><summary>Hva koster det?</summary><p>Prisen avhenger av oppgaven, maskinen og integrasjonene. Be om et tilbud som skiller mellom selve oppsettet, eventuell drift og løpende kostnader for maskin og modellbruk.</p></details>
+      <details><summary>Kan vi bruke vår egen modellkonto?</summary><p>Det avhenger av hvilken API-tilgang kontoen har. Vi avklarer dette før oppsett. Ikke send nøkler, passord eller kundedata i forespørselen.</p></details>
+      <details><summary>Hvor behandles dataene våre?</summary><p>Det avhenger av hvor maskinen kjører og hvilken modell dere velger. En skymodell kan motta innhold fra oppgaven. Vi går gjennom hvilke data som trengs og hvor de kan sendes før dere gir tilgang.</p></details>
+    </div>
+  </section>
+  <section id="kontakt">
+    <div class="wrap block contact">
+      <div>
+        <div class="label">Ta kontakt</div>
+        <h2>Hva vil du ha hjelp med?</h2>
+        <p>Beskriv én oppgave du gjør ofte. Vi bruker den som utgangspunkt for å diskutere oppsett og pris.</p>
+        <p><strong>Thomas Austenaa</strong><br>Majere Austenaa · Grimstad<br><a href="mailto:majere@austenaa.no">majere@austenaa.no</a></p>
+      </div>
+      <div class="request">
+        <label for="task">Oppgave</label>
+        <textarea id="task" rows="3" maxlength="450" placeholder="Eksempelvis å finne e-poster med korte svarfrister." aria-describedby="caution"></textarea>
+        <small id="caution">Unngå personopplysninger, passord og API-nøkler.</small>
+        <label for="model">Ønsket modell</label>
+        <select id="model"><option>Jeg ønsker råd</option><option>Claude</option><option>Gemini</option><option>Lokal modell</option></select>
+        <details id="draft"><summary>Vis e-postutkast</summary><textarea id="bodyText" rows="8" readonly aria-label="Ferdig e-postutkast"></textarea></details>
+        <div class="actions">
+          <a id="email" class="btn" href="mailto:majere@austenaa.no"><svg aria-hidden="true"><use href="#brev"/></svg>Åpne e-postapp</a>
+          <button id="copy" class="btn outline">Kopier utkast</button>
+        </div>
+        <small role="status" id="status">Du sender selv fra e-postappen. Siden sender ingenting.</small>
+      </div>
+    </div>
+  </section>
+</main>
+<footer><div class="wrap"><span>© Majere Austenaa</span><a href="https://tussienorway.github.io/" target="_blank" rel="noopener noreferrer">Flere prosjekter på Tussie Norway</a><a href="#topp">Til toppen</a></div></footer>
+<script src="majere/side.js"></script>
+</body>
+</html>
